@@ -184,3 +184,6 @@
 ## 0.0.44
 * Add UserNotesMetaData to store additional information about the note
 * Add field [metadata] to UserNotesMetaData to store the metadata as a map of key-value pairs
+
+## 0.0.45
+* Add createAt, updateAt to BibleVersion

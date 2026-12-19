@@ -55,6 +55,7 @@ class BookView extends Book {
       division.hashCode ^
       literaryGenre.hashCode ^
       name.hashCode;
+
   @override
   Map<String, dynamic> toMap() {
     return <String, dynamic>{

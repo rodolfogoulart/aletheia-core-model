@@ -60,6 +60,10 @@ class BibleVersion {
 
   LanguageDirection? languageDirection;
 
+  //
+  DateTime? createAt;
+  DateTime? updateAt;
+
   BibleVersion({
     this.id = 0,
     this.language = 'pt-br',
@@ -69,6 +73,8 @@ class BibleVersion {
     this.hasStrong = false,
     this.hash,
     this.languageDirection = LanguageDirection.ltr,
+    this.createAt,
+    this.updateAt,
   });
 
   BibleVersion copyWith({
@@ -80,6 +86,8 @@ class BibleVersion {
     bool? hasStrong,
     String? hash,
     LanguageDirection? languageDirection,
+    DateTime? createAt,
+    DateTime? updateAt,
   }) {
     return BibleVersion(
       id: id ?? this.id,
@@ -90,6 +98,8 @@ class BibleVersion {
       hasStrong: hasStrong ?? this.hasStrong,
       hash: hash ?? this.hash,
       languageDirection: languageDirection ?? this.languageDirection,
+      createAt: createAt ?? this.createAt,
+      updateAt: updateAt ?? this.updateAt,
     );
   }
 
@@ -117,6 +127,12 @@ class BibleVersion {
             languageDirection?.toMap() ?? LanguageDirection.ltr.toMap()
       });
     }
+    if (createAt != null) {
+      result.addAll({'createAt': createAt});
+    }
+    if (updateAt != null) {
+      result.addAll({'updateAt': updateAt});
+    }
 
     return result;
   }
@@ -134,6 +150,10 @@ class BibleVersion {
         languageDirection: map['languageDirection'] != null
             ? LanguageDirection.fromMap(map['languageDirection'])
             : LanguageDirection.ltr,
+        createAt:
+            map['createAt'] != null ? DateTime.parse(map['createAt']) : null,
+        updateAt:
+            map['updateAt'] != null ? DateTime.parse(map['updateAt']) : null,
       );
     } catch (e) {
       throw Exception('Error parsing BibleVersion.fromMap: $e\nMap: $map');
@@ -147,7 +167,7 @@ class BibleVersion {
 
   @override
   String toString() {
-    return 'BibleVersion(id: $id, language: $language, versionName: $versionName, versionAbrev: $versionAbrev, copyright: $copyright, hasStrong: $hasStrong, hash: $hash, languageDirection: $languageDirection)';
+    return 'BibleVersion(id: $id, language: $language, versionName: $versionName, versionAbrev: $versionAbrev, copyright: $copyright, hasStrong: $hasStrong, hash: $hash, languageDirection: $languageDirection, createAt: $createAt, updateAt: $updateAt)';
   }
 
   @override
@@ -162,7 +182,9 @@ class BibleVersion {
         other.copyright == copyright &&
         other.hasStrong == hasStrong &&
         other.hash == hash &&
-        other.languageDirection == languageDirection;
+        other.languageDirection == languageDirection &&
+        other.createAt == createAt &&
+        other.updateAt == updateAt;
   }
 
   @override
@@ -174,6 +196,8 @@ class BibleVersion {
         copyright.hashCode ^
         hasStrong.hashCode ^
         languageDirection.hashCode ^
-        hash.hashCode;
+        hash.hashCode ^
+        createAt.hashCode ^
+        updateAt.hashCode;
   }
 }

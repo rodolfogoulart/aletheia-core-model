@@ -92,6 +92,7 @@ class Book {
 
   ///can be `Protestant`, `Catholic`, `Orthodox` or Others
   String? cannon;
+
   Book({
     this.id = 0,
     required this.name,

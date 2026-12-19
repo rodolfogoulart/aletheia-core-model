@@ -1,9 +1,9 @@
 name: aletheia_core
 description: Aletheia Core
-version: 0.0.44
+version: 0.0.45
 
 homepage: https://www.biblealetheia.com
-publish_to: 'none'
+publish_to: "none"
 # repository: https://github.com/my_org/my_repo
 
 environment:
