@@ -128,10 +128,10 @@ class BibleVersion {
       });
     }
     if (createAt != null) {
-      result.addAll({'createAt': createAt});
+      result.addAll({'createAt': createAt?.millisecondsSinceEpoch});
     }
     if (updateAt != null) {
-      result.addAll({'updateAt': updateAt});
+      result.addAll({'updateAt': updateAt?..millisecondsSinceEpoch});
     }
 
     return result;
@@ -150,10 +150,12 @@ class BibleVersion {
         languageDirection: map['languageDirection'] != null
             ? LanguageDirection.fromMap(map['languageDirection'])
             : LanguageDirection.ltr,
-        createAt:
-            map['createAt'] != null ? DateTime.parse(map['createAt']) : null,
-        updateAt:
-            map['updateAt'] != null ? DateTime.parse(map['updateAt']) : null,
+        createAt: map['createAt'] != null
+            ? DateTime.fromMillisecondsSinceEpoch(map['createAt'])
+            : null,
+        updateAt: map['updateAt'] != null
+            ? DateTime.fromMillisecondsSinceEpoch(map['updateAt'])
+            : null,
       );
     } catch (e) {
       throw Exception('Error parsing BibleVersion.fromMap: $e\nMap: $map');
