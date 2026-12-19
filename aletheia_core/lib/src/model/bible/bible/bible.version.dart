@@ -131,7 +131,7 @@ class BibleVersion {
       result.addAll({'createAt': createAt?.millisecondsSinceEpoch});
     }
     if (updateAt != null) {
-      result.addAll({'updateAt': updateAt?..millisecondsSinceEpoch});
+      result.addAll({'updateAt': updateAt?.millisecondsSinceEpoch});
     }
 
     return result;
